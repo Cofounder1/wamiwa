@@ -109,6 +109,7 @@ and the Suggested sellers list are under `/promotions`; results appear in `GET /
 - Two requests racing for something unique (a handle, an email) get a clear 409, not a crash.
 - Money: a card charged during a request that then fails is refunded automatically. Refunds and payouts are recorded first and sent to the payment provider only once saved, with a unique reference so a retry never pays twice; failed refunds are retried and reach the admins after five attempts.
 - If Redis is down, everyday use continues (rate limits and the cache are skipped), sign-in codes answer 503, and no scheduled job runs. Database trouble and queries over 15 seconds answer 503.
+- Crashes, failed jobs and anything else logged as an error go to Sentry when `WAMIWA_SENTRY_DSN` is set, tagged with the request ID (search `request_id:<id>` in Sentry). Request bodies, query strings, cookies, auth headers, user details, SQL values, local variables and Claude prompts are never sent, and email addresses and phone, bank, ID and card numbers are removed from messages (`app/infra/error_tracking.py`).
 - `GET /health` reports the database and Redis (503 when either is down); `GET /health/live` only says the process is up.
 
 ## Rate limiting

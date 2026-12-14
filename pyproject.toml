@@ -18,6 +18,7 @@ dependencies = [
     "python-multipart>=0.0.9",
     "alembic>=1.13",
     "anthropic>=2.3",
+    "sentry-sdk[fastapi]>=3.1",
 ]
 
 [project.optional-dependencies]

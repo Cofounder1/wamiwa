@@ -13,6 +13,7 @@ from app.api.idempotency import IdempotencyMiddleware
 from app.api.routers import ROUTERS
 from app.infra.launch import LaunchSwitch
 from app.container import build_infrastructure
+from app.infra.error_tracking import init_error_tracking
 from app.core.config import Settings, get_settings
 from app.jobs.runner import JobRunner
 from app.services.base import Infrastructure, ServiceContext
@@ -56,6 +57,7 @@ def create_app(settings: Settings | None = None, infra: Infrastructure | None = 
             raise RuntimeError("WAMIWA_DEV_FIXED_OTP must not be set in production")
         if "*" in settings.cors_origins:
             raise RuntimeError("WAMIWA_CORS_ORIGINS must list the allowed sites in production, not *")
+    init_error_tracking(settings)
     infra = infra or build_infrastructure(settings)
     log.warning("CORS: browsers may call this API from %s", ", ".join(settings.cors_origins) or "nowhere")
     runner = JobRunner(infra)
