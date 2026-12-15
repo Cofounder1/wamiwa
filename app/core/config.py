@@ -155,6 +155,14 @@ class Settings(BaseSettings):
     youtube_client_secret: str | None = None
     facebook_client_id: str | None = None
     facebook_client_secret: str | None = None
+    # Sentry error tracking (app/infra/error_tracking.py). Off until the DSN is set: Sentry > Project Settings >
+    # Client Keys (DSN). Safe to share with the frontend, but give it its own project so the two don't mix.
+    sentry_dsn: str | None = None
+    sentry_environment: str | None = None  # defaults to WAMIWA_ENV
+    # Which deploy an error came from. Render sets RENDER_GIT_COMMIT on every deploy, so it is used when unset.
+    sentry_release: str | None = Field(default=None, validation_alias=AliasChoices(
+        "WAMIWA_SENTRY_RELEASE", "RENDER_GIT_COMMIT", "sentry_release"))
+    sentry_traces_sample_rate: float = 0.0  # share of requests also sent as performance traces; 0 = errors only
 
     # --- ON-01 OTP ---
     otp_length: int = 6
